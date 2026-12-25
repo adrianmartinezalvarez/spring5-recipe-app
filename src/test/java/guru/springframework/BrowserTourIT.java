@@ -9,11 +9,12 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.Dimension;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 class BrowserTourIT {
@@ -51,9 +52,10 @@ class BrowserTourIT {
     }
 
     private void checkPage(String step, String... expected) throws InterruptedException {
-        String text = driver.findElement(By.tagName("main")).getText();
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        wait.withMessage(step);
         for (String phrase : expected) {
-            assertTrue(text.contains(phrase), step + " should show " + phrase);
+            wait.until(ExpectedConditions.textToBePresentInElementLocated(By.tagName("main"), phrase));
         }
         String fits = "return document.documentElement.scrollWidth <= document.documentElement.clientWidth";
         assertEquals(Boolean.TRUE, driver.executeScript(fits), step + " should fit the viewport");

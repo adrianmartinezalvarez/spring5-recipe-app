@@ -16,6 +16,7 @@
 
   <properties>
     <java.version>21</java.version>
+    <selenium.version>4.55.0</selenium.version>
     <maven.compiler.showWarnings>true</maven.compiler.showWarnings>
     <maven.compiler.failOnWarning>true</maven.compiler.failOnWarning>
   </properties>
