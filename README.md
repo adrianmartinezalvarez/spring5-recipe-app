@@ -49,3 +49,9 @@ Each ingredient starts with a fixed weight for one serving. Every request multip
 ## Scope and maintenance
 
 The original Spring Framework Guru recipe course is preserved on its lesson branches. The default branch uses Java 21 and Spring Boot 4.2.1. This small calculator has no account, saved recipes or nutrition estimates. A future recipe editor would need ownership and persistence rules first.
+
+## Check the packaged libraries
+
+After a clean build, run `bash scripts/check-runtime.sh target` with Trivy 0.77.0 and jq installed. The [script](scripts/check-runtime.sh) copies one executable JAR to a temporary directory and checks its nested Spring Boot libraries. It fails on an incomplete scan, missing package evidence or any fixable high or critical finding. If several versions are present, clean the output and build again.
+
+CI verifies the scanner download against its SHA-256 digest and runs the same check after the tests. Only counts are printed. A successful run covers recognized packages in the executable at scan time. Test tools and build plugins are outside this artifact check.
