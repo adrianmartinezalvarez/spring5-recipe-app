@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="https://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="referrer" content="no-referrer" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; base-uri 'none'; form-action 'self'" />
+  <title>The recipe counter</title>
+  <link rel="stylesheet" href="/app.css" />
+</head>
+<body>
+  <main>
+    <header>
+      <span class="eyebrow">The recipe counter</span>
+      <h1>Black beans, rice &amp; lime</h1>
+    </header>
+    <p>One bowl per person · 10 minutes with cooked rice and beans</p>
+    <form action="/" method="get">
+      <label for="servings">Servings</label>
+      <input id="servings" name="servings" type="number" min="1" max="12" required="required" th:value="${servings}" />
+      <button type="submit">Scale recipe</button>
+      <a href="/">Reset</a>
+    </form>
+    <p role="alert" th:if="${error}" th:text="${error}"></p>
+    <div th:unless="${error}" class="recipe">
+      <section>
+        <h2 th:text="|Ingredients for ${servings}|">Ingredients</h2>
+        <ul>
+          <li th:each="item : ${ingredients}">
+            <span th:text="${item.name()}"></span>
+            <strong th:text="|${item.grams()} g|"></strong>
+          </li>
+        </ul>
+      </section>
+      <section>
+        <h2>Method</h2>
+        <ol>
+          <li>Whisk the lime juice and olive oil in a large bowl.</li>
+          <li>Fold in the diced pepper and drained black beans.</li>
+          <li>Divide the cooked rice between bowls and spoon the beans and dressing on top.</li>
+        </ol>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
