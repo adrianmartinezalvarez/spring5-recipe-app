@@ -19,6 +19,18 @@ Open [the local app](http://127.0.0.1:8080/). Press Ctrl+C to stop. If port 8080
 | Enter `4` and select **Scale recipe** | The same bowl now uses 600 g of rice and 400 g of beans. |
 | Open [an invalid quantity](http://127.0.0.1:8080/?servings=13) | A range message replaces the ingredients. **Reset** restores two servings. |
 
+## Scale a recipe in Chrome
+
+With Chrome installed, run the [Selenium walkthrough](src/test/java/guru/springframework/BrowserTourIT.java) from the repository root.
+
+```sh
+mvn -Dtest=BrowserTourIT -Ddemo.visible=true test
+```
+
+The test starts a separate loopback server on a temporary port and opens a fresh Chrome session. Use the servings field, compare weights for two and four people, then restore the default. It pauses for two seconds at each checkpoint in visible mode and closes the browser afterward. The test switches from a desktop window to a narrow window and checks for page overflow.
+
+`mvn verify` runs the same checks headlessly with Maven Failsafe. Results appear under `target/failsafe-reports/`. For the first run, install a matching ChromeDriver on your PATH or allow Selenium Manager to fetch one. Use `mvn test` for the browser-free unit and MVC suite.
+
 ## How it works
 
 Each ingredient starts with a fixed weight for one serving. Every request multiplies those original values, so repeated adjustments never compound. The server enforces whole numbers from 1 to 12. Malformed numeric input returns HTTP 400.

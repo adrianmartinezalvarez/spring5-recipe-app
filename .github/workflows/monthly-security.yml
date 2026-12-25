@@ -139,5 +139,5 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      - name: Compile, run tests and enforce PMD
+      - name: Compile, test, run the headless Selenium tour and enforce PMD
         run: mvn --batch-mode --no-transfer-progress verify
